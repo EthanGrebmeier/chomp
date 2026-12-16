@@ -57,8 +57,10 @@ export function checkRequiredUpdate(
   async function check() {
     const country = locale.match(/[-_]([A-Z]{2})(?:[-_]|$)/)?.[1];
     if (!country) return false;
+    // Apple cached the pre-release result for a day despite no-cache.
+    // Request the single matching app under a fresh, stable URL.
     const response = await fetch(
-      `https://itunes.apple.com/lookup?id=${storeId}&country=${country}`,
+      `https://itunes.apple.com/lookup?id=${storeId}&country=${country}&limit=1`,
       { signal: abort.signal, headers: { 'Cache-Control': 'no-cache' } }
     );
     if (!response.ok) return false;
