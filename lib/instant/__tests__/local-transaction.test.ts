@@ -7,7 +7,7 @@ vi.mock('@/lib/instant', () => ({
     return binding.db;
   },
 }));
-import { transactLocally } from '../local-transaction';
+import { catalogQueueIsEmpty, transactLocally } from '../local-transaction';
 
 // Exercise the installed SDK and its real PersistedObject serialization, with
 // disk and transport replaced. No credentials or network requests are needed.
@@ -94,6 +94,7 @@ afterEach(() => {
 });
 
 it('persists offline edits before resolving and restores their queue on cold restart', async () => {
+  expect(await catalogQueueIsEmpty()).toBe(true);
   const noteId = id();
   await transactLocally(
     client.tx.notes[noteId].update({ title: 'Offline edit' })
@@ -102,6 +103,7 @@ it('persists offline edits before resolving and restores their queue on cold res
   expect(before).toHaveLength(1);
   reactor.shutdown();
   await start();
+  expect(await catalogQueueIsEmpty()).toBe(false);
   expect([...reactor._pendingMutations().entries()]).toEqual(before);
 });
 
