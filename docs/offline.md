@@ -114,3 +114,18 @@ including manual, recipe, and meal-plan additions. Combining into an existing ro
 keeps its original creator; moving a row preserves that creator too. Adding a
 historical item again creates a new row attributed to the current shopper. Older
 rows with no creator snapshot display “Unknown person.”
+
+## Chomp 2.0 upgrade
+
+The proposed iOS OTA covers production runtimes 1.0.5 and 1.0.6. On launch,
+reconnect and return to the foreground, the app checks Apple's listing for
+the device region in the background. The region can differ from the Apple
+Account storefront. Confirm public availability and the final data transfer
+before publishing. This screen cannot enforce a server-side cutoff.
+
+A compatible 2.0 or later listing and empty shopping and Instant queues show
+a full-screen App Store action with no dismissal. Going offline removes it.
+Missing listings, failed checks, a five-second timeout or unreadable or pending
+queues leave the original app available. The app checks again at the next
+opportunity above. Neither the prompt nor the store link transfers data.
+Changes after the final snapshot and guest data may need manual recovery.
