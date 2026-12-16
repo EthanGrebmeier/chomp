@@ -117,11 +117,12 @@ rows with no creator snapshot display “Unknown person.”
 
 ## Chomp 2.0 upgrade
 
-The proposed iOS OTA covers production runtimes 1.0.5 and 1.0.6. On launch,
+The December 16 iOS OTAs cover production runtimes 1.0.5 and 1.0.6. On launch,
 reconnect and return to the foreground, the app checks Apple's listing for
 the device region in the background. The region can differ from the Apple
-Account storefront. Confirm public availability and the final data transfer
-before publishing. This screen cannot enforce a server-side cutoff.
+Account storefront. Apple cached the pre-release response for a day despite
+the no-cache header. Verify the exact lookup URL when checking availability.
+This screen cannot enforce a server-side cutoff.
 
 A compatible 2.0 or later listing and empty shopping and Instant queues show
 a full-screen App Store action with no dismissal. Going offline removes it.
