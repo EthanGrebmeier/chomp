@@ -64,7 +64,7 @@ async function decision() {
 it('requires a compatible public release for the device region', async () => {
   expect(await decision()).toBe(true);
   expect(request.mock.calls[0][0]).toBe(
-    'https://itunes.apple.com/lookup?id=6754225714&country=CA'
+    'https://itunes.apple.com/lookup?id=6754225714&country=CA&limit=1'
   );
 });
 
