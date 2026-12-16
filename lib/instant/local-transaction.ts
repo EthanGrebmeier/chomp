@@ -62,3 +62,12 @@ function writeLocally(
   pendingSave = save;
   return save;
 }
+
+// Include writes restored from disk, even before the first subscription.
+export async function catalogQueueIsEmpty() {
+  const reactor = db.core._reactor;
+  await pendingSave;
+  if (!(await reactor.kv.waitForMetaToLoad())) return false;
+  await reactor.kv.waitForKeyToLoad('pendingMutations');
+  return reactor._pendingMutations().size === 0;
+}

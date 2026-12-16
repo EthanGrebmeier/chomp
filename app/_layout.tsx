@@ -11,9 +11,11 @@ import {
   useSegments,
 } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import * as Updates from 'expo-updates';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  Platform,
   StyleSheet,
   View,
   useColorScheme,
@@ -29,6 +31,7 @@ import {
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Toaster } from 'sonner-native';
 
+import { UpdateGate } from '@/components/upgrade/update-gate';
 import { QuantityAppProvider } from '@/features/quantity/app/provider';
 import {
   reconcileAppEntry,
@@ -43,6 +46,7 @@ import {
   InstantAuthHandler,
   useInstantAuthState,
 } from '@/lib/instant/use-clerk-auth';
+import { isLegacyRelease } from '@/lib/required-update';
 import { scheduleAfterPaint } from '@/lib/schedule-after-paint';
 import { scheduleSplashHide } from '@/lib/schedule-splash-hide';
 import { hasReachedStartupRoute } from '@/lib/startup-route';
@@ -392,8 +396,13 @@ export default function RootLayout() {
   useStartupEasUpdate();
 
   return (
-    <QuantitySessionGate>
-      <RootLayoutContent />
-    </QuantitySessionGate>
+    <>
+      <QuantitySessionGate>
+        <RootLayoutContent />
+      </QuantitySessionGate>
+      {isLegacyRelease(Platform.OS, Updates.channel, Updates.runtimeVersion) ? (
+        <UpdateGate />
+      ) : null}
+    </>
   );
 }
