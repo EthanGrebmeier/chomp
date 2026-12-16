@@ -37,7 +37,7 @@ export function UpdateRequired() {
   });
   const bold = loaded ? 'Allo-Bold' : undefined;
   return (
-    <View style={styles.screen}>
+    <View key={fontScale} style={styles.screen}>
       <StatusBar barStyle="light-content" />
       <ScrollView
         keyboardDismissMode="on-drag"
@@ -58,6 +58,7 @@ export function UpdateRequired() {
         <View style={styles.copy}>
           <Text
             accessibilityRole="header"
+            maxFontSizeMultiplier={2}
             style={[styles.title, { fontFamily: bold }]}
           >
             Chomp 2.0 is here
@@ -76,12 +77,13 @@ export function UpdateRequired() {
       <View style={[styles.footer, { paddingBottom: insets.bottom + 12 }]}>
         <Pressable
           accessibilityRole="button"
+          accessibilityLabel="Update in the App Store"
           onPress={openAppStore}
           style={styles.button}
           className="active:opacity-80"
         >
           <Text style={[styles.label, { fontFamily: bold }]}>
-            Update in the App Store
+            {fontScale > 1.6 ? 'Update' : 'Update in the App Store'}
           </Text>
         </Pressable>
       </View>
@@ -120,7 +122,7 @@ const styles = StyleSheet.create({
   footer: { paddingHorizontal: 20, paddingTop: 8 },
   button: {
     minHeight: 54,
-    borderRadius: 100,
+    borderRadius: 28,
     backgroundColor: '#3344e0',
     paddingVertical: 14,
     paddingHorizontal: 20,
